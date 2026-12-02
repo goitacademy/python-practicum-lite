@@ -1,0 +1,57 @@
+{
+  "content": [
+    {
+      "content": null,
+      "created": "2026-12-02T15:27:38.467168Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-12-02T14:56:01.458612Z",
+      "mimetype": "text/x-python",
+      "name": "grader.py",
+      "path": "files/grader.py",
+      "size": 12573,
+      "type": "file",
+      "writable": true
+    },
+    {
+      "content": null,
+      "created": "2026-12-02T15:27:38.465621Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-12-02T14:56:01.456883Z",
+      "mimetype": "text/x-python",
+      "name": "01_setup.py",
+      "path": "files/01_setup.py",
+      "size": 2119,
+      "type": "file",
+      "writable": true
+    },
+    {
+      "content": null,
+      "created": "2026-12-02T15:27:38.461462Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-12-02T14:56:01.460649Z",
+      "mimetype": "application/json",
+      "name": "01_key.json",
+      "path": "files/01_key.json",
+      "size": 38960,
+      "type": "file",
+      "writable": true
+    }
+  ],
+  "created": "2026-12-02T15:27:38.467168Z",
+  "format": "json",
+  "hash": null,
+  "hash_algorithm": null,
+  "last_modified": "2026-12-02T15:27:38.467168Z",
+  "mimetype": null,
+  "name": "files",
+  "path": "files",
+  "size": null,
+  "type": "directory",
+  "writable": true
+}

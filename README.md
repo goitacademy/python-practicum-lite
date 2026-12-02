@@ -1,0 +1,25 @@
+# Практикум Python у LMS (пілот, JupyterLite)
+
+Пілот вбудованого практикуму курсу Data Analyst: ноутбук 01 «Змінні й оператори»
+працює прямо в браузері студента (JupyterLite + Pyodide) і вставляється в урок LMS через iFrame.
+Сервер для виконання коду не потрібен: перевірка задач працює в самому ноутбуці.
+
+Адреса ноутбука для iFrame:
+`https://<owner>.github.io/<repo>/notebooks/index.html?path=01_variables_operators.ipynb`
+
+## Як перезібрати
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install jupyterlite-core==0.6.4 jupyterlite-pyodide-kernel==0.6.1 jupyter-server
+# новий ноутбук з Colab: перша комірка вантажить файли не з Google Drive, а з files/
+python build-src/convert.py <colab.ipynb> build-src/content/<name>.ipynb <NN>
+# поруч покласти build-src/content/files/<NN>_setup.py, <NN>_key.json, grader.py
+mkdir -p /tmp/lite && cd /tmp/lite && jupyter lite build --contents <repo>/build-src/content \
+  --output-dir <repo>/_site --piplite-wheels <repo>/build-src/comm-0.2.3-py3-none-any.whl
+```
+
+Вміст `_site` копіюється в корінь репозиторію (поруч `.nojekyll`).
+
+Важливо: Python (Pyodide) вантажиться з cdn.jsdelivr.net, тож у студента має відкриватися цей домен.
+Розв'язки студента зберігаються лише в його браузері.
