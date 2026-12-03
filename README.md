@@ -7,6 +7,7 @@
 - Варіант 1 (весь ноутбук): https://goitacademy.github.io/python-practicum-lite/notebooks/index.html?path=01_variables_operators.ipynb
 - Варіант 2 (задача окремо): https://goitacademy.github.io/python-practicum-lite/notebooks/index.html?path=01_task_01.ipynb (і так само до `01_task_05.ipynb`)
 - Варіант 3, задача окремо в простому інтерфейсі: `https://goitacademy.github.io/python-practicum-lite/practice/?nb=01&task=1` (task=1…5; дані робить build-src/make_practice.py)
+- Варіант 4, усі задачі в одній рамці з перемиканням: `https://goitacademy.github.io/python-practicum-lite/practice/set.html?nb=01` (можна відкрити одразу потрібну: …set.html?nb=01#task=3)
 - Усі варіанти на одній сторінці: `https://goitacademy.github.io/python-practicum-lite/variants.html`
 
 Адреса ноутбука для iFrame:
