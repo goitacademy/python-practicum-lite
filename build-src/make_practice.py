@@ -1,7 +1,7 @@
 """Data for the light task page (variant 3): practice/data/<NN>/tasks.json + setup.py + key.json.
 
 Usage: python make_practice.py <converted.ipynb> <files_dir> <out_root> <NN> [first last]
-tasks.json: {"title": ..., "tasks": {"N": {"md": task text without the "## Завдання N" line, "var": ...}}}
+tasks.json: {"title": ..., "tasks": {"N": {"md": task text without the "## Завдання N" line, "var", "title", "topic"}}}
 """
 import json
 import re
@@ -25,7 +25,15 @@ def main(src, files_dir, out_root, nn, first=None, last=None):
         if first and not (int(first) <= n <= int(last)):
             continue
         t = next(t for t in key["tasks"] if t["n"] == n)
-        tasks[str(n)] = {"md": s[m.end():].strip() + "\n", "var": t["var"]}
+        body = s[m.end():].strip() + "\n"
+        lead = re.sub(r"[*`]", "", body.split("\n")[0]).strip()
+        if "—" in lead and lead.index("—") < 40:   # "**CTR** (...) — визначення" -> "CTR (...)"
+            lead = lead.split("—")[0].strip()
+        else:
+            lead = re.split(r"(?<=[?!])\s|(?<=[^.]\.)\s(?=[А-ЯІЇЄҐA-Z])", lead)[0]
+        ttl = lead if len(lead) <= 72 else lead[:68].rsplit(" ", 1)[0].rstrip(",:;") + "…"
+        topic = (t.get("where") or "").split("→")[-1].strip()
+        tasks[str(n)] = {"md": body, "var": t["var"], "title": ttl, "topic": topic}
     out = Path(out_root) / "data" / nn
     out.mkdir(parents=True, exist_ok=True)
     json.dump({"title": title, "tasks": tasks}, open(out / "tasks.json", "w", encoding="utf-8"),

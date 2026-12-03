@@ -14,13 +14,51 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:900px;margin:0 auto;padding:14px 16px 24px}
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.chip{background:var(--chip);color:var(--accent-d);font-weight:600;border-radius:999px;padding:3px 12px;font-size:14px}
-.nbtitle{color:var(--muted);font-size:14px}
-.status{margin-left:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+button{font:inherit;border-radius:8px;padding:9px 18px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--text)}
+button:hover{background:#f3f4f6}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover{background:var(--accent-d)}
+button.link{border:0;background:none;color:var(--muted);padding:9px 6px;margin-left:auto}
+button.link:hover{color:var(--text);background:none}
+button:disabled{opacity:.6;cursor:progress}
+
+/* navigator */
+.navbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:2px 0 10px}
+.navrow{display:flex;align-items:center;gap:8px}
+.arrow{width:40px;height:40px;padding:0;font-size:18px;line-height:1;flex:none}
+.picker{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:7px 12px;height:auto;min-height:40px}
+.picker .num{font-weight:700;color:var(--accent-d);white-space:nowrap}
+.picker .ttl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.picker .ttl small{color:var(--muted);font-size:13px}
+.picker .caret{color:var(--muted);flex:none}
+.picker .tick{color:var(--ok);font-weight:700;flex:none}
+.meta{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--muted)}
+.bar{flex:1;height:6px;background:#e7eaef;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;width:0;transition:width .3s}
+.status{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:#f0b429}
 .dot.ready{background:var(--ok)} .dot.fail{background:var(--bad)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+
+.panel{display:none;position:absolute;left:0;right:0;top:100%;margin-top:-4px;background:#fff;border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 12px 32px rgba(20,30,50,.16);max-height:min(460px,70vh);overflow:auto;z-index:30}
+.panel.open{display:block}
+.panel .ptools{position:sticky;top:0;background:#fff;padding:10px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel input{flex:1;min-width:140px;font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+.panel .seg button{padding:6px 10px;font-size:13px;border-radius:8px}
+.panel .seg button.on{background:var(--chip);border-color:#c9d8fb;color:var(--accent-d)}
+.grp{padding:4px 0}
+.grp h4{margin:0;padding:10px 14px 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:flex;justify-content:space-between}
+.item{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:0;background:none;padding:7px 14px;text-align:left;font-size:14px}
+.item:hover{background:#f3f6fd}
+.item.cur{background:var(--chip)}
+.item .n{width:28px;height:28px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;
+  background:#f1f3f6;color:var(--text)}
+.item.done .n{background:var(--ok);color:#fff}
+.item.cur .n{box-shadow:0 0 0 2px var(--accent)}
+.item .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{padding:16px;color:var(--muted);font-size:14px}
+
 .task p{margin:0 0 10px} .task p:last-child{margin-bottom:0}
 .task code{background:#f1f3f6;border-radius:4px;padding:1px 5px;font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .task details{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
@@ -37,54 +75,58 @@ html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-
 .cm-s-default .cm-keyword{color:#7c3aed} .cm-s-default .cm-string{color:#0f7b3f} .cm-s-default .cm-number{color:#b45309}
 .cm-s-default .cm-comment{color:#8a94a6;font-style:italic} .cm-s-default .cm-builtin{color:#2563eb}
 .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
-button{font:inherit;border-radius:8px;padding:9px 18px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--text)}
-button:hover{background:#f3f4f6}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-button.primary:hover{background:var(--accent-d)}
-button.link{border:0;background:none;color:var(--muted);padding:9px 6px;margin-left:auto}
-button.link:hover{color:var(--text);background:none}
-button:disabled{opacity:.6;cursor:progress}
 .result{border-radius:12px;padding:14px 18px;margin-bottom:12px;white-space:pre-wrap;display:none}
 .result.ok{display:block;background:var(--ok-bg);border:1px solid #b7e3c8;color:#0e5c35}
 .result.bad{display:block;background:var(--bad-bg);border:1px solid #f3c4be;color:#7d2219}
 .result.info{display:block;background:#fff;border:1px solid var(--line);color:var(--text)}
 .result h3{margin:0 0 4px;font-size:16px}
 .result .where{margin-top:6px;font-size:13px;opacity:.85}
+.result .next{margin-top:10px;white-space:normal}
 .out{display:none}
 .out pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .out .label{font-size:13px;color:var(--muted);margin-bottom:6px}
 .out .err{color:var(--bad)}
+.foot{display:flex;justify-content:space-between;gap:8px}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
+.spin.dark{border-color:rgba(0,0,0,.2);border-top-color:#333}
 @keyframes s{to{transform:rotate(360deg)}}
 .fatal{color:var(--bad)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-.tab{min-width:44px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);font-weight:600;font-size:14px}
-.tab.cur{background:var(--accent);border-color:var(--accent);color:#fff}
-.tab.done{border-color:#b7e3c8;background:var(--ok-bg);color:var(--ok)}
-.tab.cur.done{background:var(--ok);border-color:var(--ok);color:#fff}
-.progress{margin-left:auto;font-size:13px;color:var(--muted)}
-.nav{display:flex;gap:8px;justify-content:space-between;margin-top:4px}
-.nav button{padding:8px 14px}
-.result .next{margin-top:10px}
-@media (max-width:560px){.progress{margin-left:0;width:100%}.wrap{padding:10px}.card{padding:14px}.status{margin-left:0;width:100%}}
+@media (max-width:560px){.wrap{padding:10px}.card{padding:14px}.picker .ttl small{display:none}.meta .nbt{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <span class="chip" id="chip">Завдання</span>
-    <span class="nbtitle" id="nbtitle"></span>
-    <span class="status"><span class="dot" id="dot"></span><span id="status">Готуємо Python…</span></span>
+  <div class="navbar" id="navbar">
+    <div class="navrow" style="position:relative">
+      <button class="arrow" id="btnPrev" title="Попередня задача" aria-label="Попередня задача">&lsaquo;</button>
+      <button class="picker" id="picker" aria-haspopup="listbox" aria-expanded="false">
+        <span class="num" id="pNum">Завдання</span>
+        <span class="ttl" id="pTtl"></span>
+        <span class="tick" id="pTick"></span>
+        <span class="caret">▾</span>
+      </button>
+      <button class="arrow" id="btnNext" title="Наступна задача" aria-label="Наступна задача">&rsaquo;</button>
+      <div class="panel" id="panel" role="listbox">
+        <div class="ptools">
+          <input id="filter" type="search" placeholder="Пошук: номер або слово з умови" autocomplete="off">
+          <span class="seg"><button id="fAll" class="on">Усі</button> <button id="fTodo">Нерозв'язані</button></span>
+        </div>
+        <div id="list"></div>
+      </div>
+    </div>
+    <div class="meta">
+      <span id="progText">Розв'язано 0 з 0</span>
+      <span class="bar"><i id="progBar"></i></span>
+      <span class="status"><span class="dot" id="dot"></span><span id="status">Готуємо Python…</span></span>
+    </div>
   </div>
-
-  <div class="tabs" id="tabs" role="tablist" aria-label="Задачі"></div>
 
   <div class="card task" id="task">Завантажуємо умову…</div>
 
   <div class="card">
     <div class="edhead">
       <b>Твій розв'язок</b>
-      <span class="hint">Дані з умови вже завантажені, змінні можна одразу використовувати. Ctrl+Enter запускає код.</span>
+      <span class="hint">Дані з умови і змінні з попередніх задач уже доступні. Ctrl+Enter запускає код.</span>
     </div>
     <textarea id="code"></textarea>
     <div class="actions">
@@ -96,7 +138,7 @@ button:disabled{opacity:.6;cursor:progress}
 
   <div class="result" id="result"></div>
   <div class="card out" id="out"><div class="label">Що вивів код</div><pre id="outText"></pre></div>
-  <div class="nav"><button id="btnPrev">← Попередня задача</button><button id="btnNext">Наступна задача →</button></div>
+  <div class="foot"><button id="btnPrev2">← Попередня</button><button id="btnNext2">Наступна →</button></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js"></script>
@@ -108,17 +150,18 @@ button:disabled{opacity:.6;cursor:progress}
 <script>
 const qs = new URLSearchParams(location.search);
 const NB = (qs.get('nb') || '01').replace(/[^0-9A-Za-z_-]/g, '');
-let N = parseInt((location.hash.match(/task=(\d+)/) || [])[1] || qs.get('task') || '1', 10);
-let ORDER = [];
-let TASKS = null;
-const keyCode = (n) => `practicum:${NB}:${n}`;
-const keyOk = (n) => `practicum:${NB}:${n}:ok`;
+let N = parseInt((location.hash.match(/task=(\d+)/) || [])[1] || qs.get('task') || '0', 10);
+let ORDER = [], TASKS = null, onlyTodo = false;
 const $ = (id) => document.getElementById(id);
 const START = `# Напиши розв'язок нижче\n\n`;
-
+const keyCode = (n) => `practicum:${NB}:${n}`;
+const keyOk = (n) => `practicum:${NB}:${n}:ok`;
+const keyLast = `practicum:${NB}:last`;
 function store(k, val) {
   try { return val === undefined ? localStorage.getItem(k) : localStorage.setItem(k, val); } catch (e) { return null; }
 }
+const isOk = (n) => store(keyOk(n)) === '1';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const editor = CodeMirror.fromTextArea($('code'), {
   mode: 'python', lineNumbers: true, indentUnit: 4, tabSize: 4, matchBrackets: true, autoCloseBrackets: true,
@@ -142,38 +185,76 @@ const files = Promise.all([
   fetch(`data/${NB}/key.json`).then(r => r.text()),
   fetch(`data/grader.py`).then(r => r.text()),
 ]);
-function renderTabs() {
-  const done = ORDER.filter((n) => store(keyOk(n)) === '1').length;
-  $('tabs').innerHTML = ORDER.map((n) => {
-    const ok = store(keyOk(n)) === '1';
-    return `<button class="tab${n === N ? ' cur' : ''}${ok ? ' done' : ''}" role="tab" aria-selected="${n === N}" data-n="${n}" title="Завдання ${n}${ok ? ': розв\'язано' : ''}">${n}${ok ? ' ✓' : ''}</button>`;
-  }).join('') + `<span class="progress">Розв'язано ${done} з ${ORDER.length}</span>`;
-  $('tabs').querySelectorAll('.tab').forEach((b) => { b.onclick = () => openTask(+b.dataset.n); });
+
+// ---- navigator ----
+function renderHeader() {
+  const t = TASKS.tasks[String(N)];
+  const done = ORDER.filter(isOk).length;
+  $('pNum').textContent = `Завдання ${N} з ${ORDER.length}`;
+  $('pTtl').innerHTML = esc(t.title || '') + (t.topic ? ` <small>· ${esc(t.topic)}</small>` : '');
+  $('pTick').textContent = isOk(N) ? '✓' : '';
+  $('progText').textContent = `Розв'язано ${done} з ${ORDER.length}`;
+  $('progBar').style.width = (ORDER.length ? 100 * done / ORDER.length : 0) + '%';
   const i = ORDER.indexOf(N);
-  $('btnPrev').disabled = i <= 0; $('btnNext').disabled = i >= ORDER.length - 1;
-  $('btnPrev').style.visibility = i <= 0 ? 'hidden' : 'visible';
-  $('btnNext').style.visibility = i >= ORDER.length - 1 ? 'hidden' : 'visible';
+  $('btnPrev').disabled = $('btnPrev2').disabled = i <= 0;
+  $('btnNext').disabled = $('btnNext2').disabled = i >= ORDER.length - 1;
+  $('btnPrev2').style.visibility = i <= 0 ? 'hidden' : 'visible';
+  $('btnNext2').style.visibility = i >= ORDER.length - 1 ? 'hidden' : 'visible';
 }
+function renderList() {
+  const q = $('filter').value.trim().toLowerCase();
+  const groups = [];
+  for (const n of ORDER) {
+    const t = TASKS.tasks[String(n)];
+    if (onlyTodo && isOk(n) && n !== N) continue;
+    if (q && !(String(n) === q || (t.title + ' ' + t.topic + ' ' + t.md).toLowerCase().includes(q))) continue;
+    const topic = t.topic || 'Задачі';
+    if (!groups.length || groups[groups.length - 1].topic !== topic) groups.push({ topic, items: [] });
+    groups[groups.length - 1].items.push(n);
+  }
+  const count = (topic) => { const all = ORDER.filter((n) => (TASKS.tasks[String(n)].topic || 'Задачі') === topic); return `${all.filter(isOk).length}/${all.length}`; };
+  $('list').innerHTML = groups.length ? groups.map((g) =>
+    `<div class="grp"><h4><span>${esc(g.topic)}</span><span>${count(g.topic)}</span></h4>` +
+    g.items.map((n) => `<button class="item${n === N ? ' cur' : ''}${isOk(n) ? ' done' : ''}" role="option" aria-selected="${n === N}" data-n="${n}">` +
+      `<span class="n">${isOk(n) ? '✓' : n}</span><span class="t">${n}. ${esc(TASKS.tasks[String(n)].title || '')}</span></button>`).join('') +
+    `</div>`).join('') : '<div class="empty">Нічого не знайшлося.</div>';
+  $('list').querySelectorAll('.item').forEach((b) => { b.onclick = () => { closePanel(); openTask(+b.dataset.n); }; });
+}
+function openPanel() {
+  renderList(); $('panel').classList.add('open'); $('picker').setAttribute('aria-expanded', 'true');
+  const cur = $('list').querySelector('.item.cur'); if (cur) cur.scrollIntoView({ block: 'center' });
+  if (window.matchMedia('(pointer:fine)').matches) $('filter').focus();
+}
+function closePanel() { $('panel').classList.remove('open'); $('picker').setAttribute('aria-expanded', 'false'); }
+$('picker').onclick = () => $('panel').classList.contains('open') ? closePanel() : openPanel();
+$('filter').oninput = renderList;
+$('filter').onkeydown = (e) => { if (e.key === 'Enter') { const f = $('list').querySelector('.item'); if (f) f.click(); } };
+$('fAll').onclick = () => { onlyTodo = false; $('fAll').classList.add('on'); $('fTodo').classList.remove('on'); renderList(); };
+$('fTodo').onclick = () => { onlyTodo = true; $('fTodo').classList.add('on'); $('fAll').classList.remove('on'); renderList(); };
+document.addEventListener('click', (e) => { if (!e.target.closest('.navrow')) closePanel(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
+
 function openTask(n, first) {
-  if (!TASKS || !TASKS.tasks[String(n)]) n = ORDER[0];
+  if (!TASKS.tasks[String(n)]) n = ORDER.find((x) => !isOk(x)) || ORDER[0];
   if (!first) { clearTimeout(saveT); store(keyCode(N), editor.getValue()); }
-  N = n;
-  $('chip').textContent = `Завдання ${N}`;
+  N = n; store(keyLast, String(N));
   document.title = `${TASKS.title} · Завдання ${N}`;
   $('task').innerHTML = marked.parse(TASKS.tasks[String(N)].md);
   loading = true; editor.setValue(store(keyCode(N)) || START); loading = false;
   editor.clearHistory(); editor.setCursor(editor.lineCount(), 0);
   $('result').className = 'result'; $('out').style.display = 'none';
   try { history.replaceState(null, '', '#task=' + N); } catch (e) {}
-  renderTabs();
+  renderHeader();
   if (!first) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 const step = (d) => { const i = ORDER.indexOf(N) + d; if (i >= 0 && i < ORDER.length) openTask(ORDER[i]); };
+$('btnPrev').onclick = $('btnPrev2').onclick = () => step(-1);
+$('btnNext').onclick = $('btnNext2').onclick = () => step(1);
+
 files.then(([tasks]) => {
   TASKS = tasks;
   ORDER = Object.keys(tasks.tasks).map(Number).sort((a, b) => a - b);
-  $('nbtitle').textContent = tasks.title;
-  openTask(N, true);
+  openTask(N || parseInt(store(keyLast) || '0', 10), true);
 }).catch(() => { $('task').innerHTML = '<span class="fatal">Не вдалося завантажити умову. Онови сторінку.</span>'; });
 
 // ---- python ----
@@ -182,6 +263,7 @@ import sys, io, json, traceback
 _G = {}
 exec(_GRADER, _G)
 _KEY = json.loads(_KEY_JSON)
+_VAR_TASK = {t["var"]: t["n"] for t in _KEY["tasks"]}
 _FILE = "<твій код>"
 _HINTS = {
   "NameError": "Python не знає цієї назви. Перевір написання: великі й малі літери різні, а змінна має бути створена вище.",
@@ -193,12 +275,20 @@ _HINTS = {
 def _preview(v):
     r = repr(v)
     return r if len(r) <= 300 else r[:300] + " ..."
-def _run(code, n, do_check):
+def _run(code, n, do_check, prev_json):
     ns = {"__name__": "__main__"}
     exec(_SETUP, ns)
+    sink = io.StringIO()
+    old = sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = sink
+    for p in json.loads(prev_json):      # code of earlier tasks, as in a notebook
+        try:
+            exec(compile(p, "<prev>", "exec"), ns)
+        except BaseException:
+            pass
+    sys.stdout, sys.stderr = old
     ns["In"] = ["# Завдання %d\\n" % n + code]
     buf = io.StringIO()
-    old = sys.stdout, sys.stderr
     sys.stdout = sys.stderr = buf
     err = None
     try:
@@ -206,8 +296,11 @@ def _run(code, n, do_check):
     except BaseException as e:
         te = traceback.TracebackException.from_exception(e)
         te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == _FILE])
-        err = {"type": type(e).__name__, "text": "".join(te.format()).replace('File "<твій код>", ', ""),
-               "hint": _HINTS.get(type(e).__name__, "")}
+        hint = _HINTS.get(type(e).__name__, "")
+        name = getattr(e, "name", None)
+        if isinstance(e, NameError) and name in _VAR_TASK and _VAR_TASK[name] < n:
+            hint = "Змінна \`%s\` створюється в задачі %d. Спершу розв'яжи її, і змінна стане доступна тут." % (name, _VAR_TASK[name])
+        err = {"type": type(e).__name__, "text": "".join(te.format()).replace('File "<твій код>", ', ""), "hint": hint}
     finally:
         sys.stdout, sys.stderr = old
     res = {"stdout": buf.getvalue(), "error": err}
@@ -241,25 +334,23 @@ const ready = (async () => {
 ready.catch((e) => { console.error(e); setStatus('Python не завантажився. Онови сторінку.', 'fail'); });
 
 // ---- actions ----
-const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 let busy = false;
 async function go(doCheck) {
-  if (busy) return; busy = true;
+  if (busy || !TASKS) return; busy = true;
   const btn = doCheck ? $('btnCheck') : $('btnRun');
   const label = btn.textContent;
   $('btnCheck').disabled = $('btnRun').disabled = true;
-  btn.innerHTML = `<span class="spin"${doCheck ? '' : ' style="border-color:rgba(0,0,0,.2);border-top-color:#333"'}></span>` +
+  btn.innerHTML = `<span class="spin${doCheck ? '' : ' dark'}"></span>` +
     (document.querySelector('.dot.ready') ? (doCheck ? 'Перевіряємо…' : 'Виконуємо…') : 'Готуємо Python…');
   try {
     const py = await ready;
-    const code = editor.getValue();
-    try { await py.loadPackagesFromImports(code); } catch (e) {}
+    const n = N, code = editor.getValue();
+    const prev = ORDER.filter((x) => x < n).map((x) => store(keyCode(x))).filter(Boolean);
+    try { await py.loadPackagesFromImports(prev.join('\n') + '\n' + code); } catch (e) {}
     await new Promise((r) => setTimeout(r, 20));
-    const n = N;
-    const res = JSON.parse(py.globals.get('_run')(code, n, doCheck));
-    if (doCheck && res.ok) { store(keyOk(n), '1'); renderTabs(); }
-    if (n === N) show(res, doCheck);
-    requestAnimationFrame(() => $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+    const res = JSON.parse(py.globals.get('_run')(code, n, doCheck, JSON.stringify(prev)));
+    if (doCheck && res.ok) store(keyOk(n), '1');
+    if (n === N) { renderHeader(); show(res, doCheck); requestAnimationFrame(() => $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' })); }
   } catch (e) {
     show({ stdout: '', error: { type: 'Error', text: String(e), hint: 'Онови сторінку і спробуй ще раз.' } }, false);
   } finally {
@@ -267,6 +358,7 @@ async function go(doCheck) {
   }
 }
 
+const md = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 function show(res, doCheck) {
   const r = $('result');
   const out = (res.stdout || '').replace(/\n$/, '');
@@ -274,18 +366,19 @@ function show(res, doCheck) {
   $('out').style.display = out || res.error ? 'block' : 'none';
   if (res.error) {
     r.className = 'result bad';
-    r.innerHTML = `<h3>Код завершився з помилкою</h3>${esc(res.error.hint || 'Подивись текст помилки нижче.')}` +
+    r.innerHTML = `<h3>Код завершився з помилкою</h3>${md(res.error.hint || 'Подивись текст помилки нижче.')}` +
       (doCheck ? '\nВиправ її і натисни «Перевірити» ще раз.' : '');
   } else if (!doCheck) {
     r.className = 'result info';
     r.innerHTML = out ? 'Код виконано. Коли будеш готовий, натисни «Перевірити».' : 'Код виконано, але нічого не виведено. Додай print(...), щоб побачити результат.';
   } else if (res.ok) {
+    const nextTodo = ORDER.find((x) => x > N && !isOk(x)) || ORDER.find((x) => !isOk(x));
     r.className = 'result ok';
     r.innerHTML = `<h3>Правильно! ✓</h3>` + (res.value ? `Твій результат: <code>${esc(res.value)}</code>` : '') +
       (res.msg ? '\n' + esc(res.msg) : '') +
-      (ORDER.indexOf(N) < ORDER.length - 1 ? `<div class="next"><button class="primary" id="goNext">Наступна задача →</button></div>`
-        : (ORDER.every((n) => store(keyOk(n)) === '1') ? '\nУсі задачі цього блоку розв\'язано. Чудова робота!' : ''));
-    const g = $('goNext'); if (g) g.onclick = () => step(1);
+      (nextTodo ? `<div class="next"><button class="primary" id="goNext">До задачі ${nextTodo} →</button></div>`
+        : `\nУсі ${ORDER.length} задач розв'язано. Чудова робота!`);
+    const g = $('goNext'); if (g) g.onclick = () => openTask(nextTodo);
   } else {
     const [main, ...rest] = (res.msg || '').split('\n');
     const where = rest.filter((l) => l.startsWith('Де це в курсі')).join('');
@@ -296,12 +389,9 @@ function show(res, doCheck) {
       (where ? `<div class="where">${esc(where)}</div>` : '');
   }
 }
-const md = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 
 $('btnCheck').onclick = () => go(true);
 $('btnRun').onclick = () => go(false);
-$('btnPrev').onclick = () => step(-1);
-$('btnNext').onclick = () => step(1);
 $('btnReset').onclick = () => { editor.setValue(START); editor.setCursor(editor.lineCount(), 0); editor.focus(); $('result').className = 'result'; $('out').style.display = 'none'; };
 </script>
 </body>
